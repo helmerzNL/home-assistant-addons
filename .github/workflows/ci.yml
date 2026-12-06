@@ -100,7 +100,8 @@ jobs:
           docker run -d --name hitradar-test -p 127.0.0.1:17272:7272 \
             --mount "type=bind,source=$data,target=/data" hitradar-test
           if ! curl --fail --silent --show-error --retry 30 --retry-delay 1 \
-            --retry-connrefused http://127.0.0.1:17272/healthz; then
+            --retry-all-errors --retry-max-time 45 --connect-timeout 2 --max-time 5 \
+            http://127.0.0.1:17272/healthz; then
             docker logs hitradar-test
             exit 1
           fi
@@ -111,10 +112,14 @@ jobs:
           code="$(docker exec --user 0 hitradar-test sha256sum /data/hitradar-setup-code | cut -d ' ' -f 1)"
           docker restart --time 60 hitradar-test
           curl --fail --silent --show-error --retry 30 --retry-delay 1 \
-            --retry-connrefused http://127.0.0.1:17272/healthz
+            --retry-all-errors --retry-max-time 45 --connect-timeout 2 --max-time 5 \
+            http://127.0.0.1:17272/healthz
           test "$code" = "$(docker exec --user 0 hitradar-test sha256sum /data/hitradar-setup-code | cut -d ' ' -f 1)"
           docker exec hitradar-test python -c \
             "import json; from urllib.request import urlopen; from pathlib import Path; data=json.load(urlopen('http://127.0.0.1:7272/api/version')); assert data['version'] == Path('/app/VERSION').read_text().strip()"
+      - name: Show startup errors if the runtime check fails
+        if: failure()
+        run: docker logs hitradar-test
       - name: Stop only the test container
         if: always()
         run: docker rm -f hitradar-test 2>/dev/null || true
