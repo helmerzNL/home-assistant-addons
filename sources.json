@@ -1,4 +1,18 @@
 {
+  "hitradar": {
+    "repo": "helmerzNL/HitRadar",
+    "tag": "^v(\\d+\\.\\d+\\.\\d+)$",
+    "image": "ghcr.io/helmerznl/hitradar",
+    "image_tag": "v{version}"
+  },
+  "hitradar-beta": {
+    "repo": "helmerzNL/HitRadar",
+    "tag": "^v(\\d+\\.\\d+\\.\\d+)$",
+    "image": "ghcr.io/helmerznl/hitradar",
+    "image_tag": "beta",
+    "channel": "beta",
+    "stable": "hitradar"
+  },
   "discvault": {
     "repo": "helmerzNL/DiscVault",
     "tag": "^v(26\\.\\d+\\.\\d+)$",

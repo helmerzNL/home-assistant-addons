@@ -9,7 +9,7 @@
 
 **The self-hosted apps of helmerzNL and Flux76, and the 3D-print tools Spoolman and HaspelSync, installed and updated from Home Assistant.**
 
-Home Assistant apps (add-ons) for DiscVault, 3D Print Pricing, MealieShopper, Doorbell Map and NAS Storage Analyzer, and for Spoolman and HaspelSync (made by others, packaged here), each in a stable and a beta version. Every app runs the same published image as the Docker version.
+Home Assistant apps (add-ons) for DiscVault, 3D Print Pricing, MealieShopper, HitRadar, Doorbell Map and NAS Storage Analyzer, and for Spoolman and HaspelSync (made by others, packaged here), each in a stable and a beta version. Every app runs the same published image as the Docker version.
 
 🇬🇧 **English** · 🇳🇱 [Nederlands](README.nl.md)
 
@@ -40,6 +40,7 @@ Home Assistant apps (add-ons) for DiscVault, 3D Print Pricing, MealieShopper, Do
     <td align="center" valign="top" width="20%"><a href="https://github.com/helmerzNL/NAS-Storage-Analyzer"><img src="nas-storage-analyzer/icon.png" width="72" alt=""><br><b>NAS Storage Analyzer</b></a><br><sub>Read-only storage analysis of your shares</sub></td>
   </tr>
   <tr>
+    <td align="center" valign="top" width="20%"><a href="https://github.com/helmerzNL/HitRadar"><img src="hitradar/icon.png" width="72" alt=""><br><b>HitRadar</b></a><br><sub>Music charts, imports and analyses</sub></td>
     <td align="center" valign="top" width="20%"><a href="https://github.com/Donkie/Spoolman"><img src="spoolman/icon.png" width="72" alt=""><br><b>Spoolman</b></a><br><sub>Inventory of your filament spools (by Donkie)</sub></td>
     <td align="center" valign="top" width="20%"><a href="https://github.com/Rdiger-36/HaspelSync"><img src="haspelsync/icon.png" width="72" alt=""><br><b>HaspelSync</b></a><br><sub>Bambu Lab AMS in step with Spoolman (by Rdiger-36)</sub></td>
   </tr>
@@ -74,7 +75,7 @@ with its own data and port, so you can try what is coming without touching your 
 
 ## Features
 
-- **Seven apps in one repository**: DiscVault, 3D Print Pricing, MealieShopper, Doorbell Map and NAS Storage Analyzer, plus Spoolman and HaspelSync
+- **Eight apps in one repository**: DiscVault, 3D Print Pricing, MealieShopper, HitRadar, Doorbell Map and NAS Storage Analyzer, plus Spoolman and HaspelSync
   for your 3D printer, added to Home Assistant with one button. Spoolman and HaspelSync are made by others; this repository only packages them.
 - **The same app as the Docker version**: every app runs the image the app itself publishes; DiscVault and NAS Storage Analyzer bring their own
   PostgreSQL in the same container, so nothing else has to be installed.
@@ -91,6 +92,8 @@ with its own data and port, so you can try what is coming without touching your 
 
 | App | What it does | Port | Database |
 |---|---|---|---|
+| [**HitRadar**](hitradar/DOCS.md) | Music charts, bulk imports and saved analyses | 7272 | SQLite |
+| [**HitRadar (beta)**](hitradar-beta/DOCS.md) | The development version, with separate data | 7273 | SQLite |
 | [**DiscVault**](discvault/DOCS.md) | Manager for your 4K UHD, Blu-ray and DVD collection | 6180 | PostgreSQL, built in |
 | [**DiscVault (beta)**](discvault-beta/DOCS.md) | The development version, next to the stable one | 6181 | PostgreSQL, built in |
 | [**MealieShopper**](mealieshopper/DOCS.md) | Week menu from Mealie to your supermarket basket | 5959 | SQLite |
@@ -149,6 +152,7 @@ Everything is set on the app's *Configuration* tab; each option is explained the
 | DiscVault | Passkeys: `rp_id` (required unless `password_login` is on; changing it later makes existing passkeys unusable), `rp_origins`, `rp_name`. Password sign-in: `password_login`. OpenID Connect: `oidc_issuer`, `oidc_client_id`, `oidc_client_secret`, `oidc_provider_name`, `oidc_insecure_backchannel_origins`. Also `trusted_proxies`, `omdb_api_key`, `tmdb_api_key` and `block_crawlers` (on by default) |
 | 3D Print Pricing | Passkeys: `rp_id`, `rp_origins`. Also `setup_code`, `proxy_hops`, `max_upload_mb`, `ai_images_enabled`, `spoolman_url`, `haspelsync_url`, `haspelsync_api_key` and `update_check` |
 | MealieShopper | All optional, and a link made in the app takes precedence: `mealie_url`, `mealie_api_token`, `public_base_url`, `auth_secret`, `anthropic_api_key`, `openai_api_key`, `picnic_country_code`, `offers_schedule`, `offers_sync_hour`, `mcp`, `update_check`, `audit_log`, `audit_retention_days`, and for passkeys `rp_id`, `rp_origins`, `rp_name` |
+| HitRadar | Required HTTPS `public_origin`; optional first-owner `setup_code` (empty generates a private random code), `artist_lookup`, `mcp_enabled`, `mcp_origins`, `update_check`. The web server runs as UID/GID 10001 in `/data/hitradar`; a cold Home Assistant backup includes its databases, imports and ZIP backups. |
 | Doorbell Map | `origin` (required), `rp_id`, `site_title`, `setup_token`, `session_hours` |
 | NAS Storage Analyzer | All optional: `setup_token`, `public_url`, for passkeys `rp_id` and `rp_origins`, `trusted_proxies`, `worker_parallel`, `update_check`, and `encryption_key` only to move an installation |
 | Spoolman | `automatic_backup` (on by default), `log_level`, `update_check` |
@@ -309,3 +313,7 @@ No licence has been chosen yet for this repository: all rights reserved. The app
 <div align="center">
 <sub>Made with ❤️ in the Netherlands by <a href="https://flux76.com">Flux76</a></sub>
 </div>
+- **HitRadar**: set `public_origin` to your own HTTPS hostname and configure your reverse proxy
+  for port 7272 (7273 for beta). Start the app and read the generated first-owner setup code in
+  the log, or set your own random code of at least 32 characters. Open the HTTPS origin and
+  register a passkey. The WebUI button opens only the HTTP backend; there is no ingress.
