@@ -1,0 +1,31 @@
+# HitRadar uses its own HTTPS hostname for passkeys and read-only MCP, not ingress.
+name: HitRadar
+version: "1.0.0"
+slug: hitradar
+description: Collect, search and analyze music charts in your own library
+url: https://github.com/helmerzNL/HitRadar
+arch:
+  - amd64
+  - aarch64
+backup: cold
+init: false
+timeout: 60
+ports:
+  7272/tcp: 7272
+ports_description:
+  7272/tcp: HTTP backend for your HTTPS reverse proxy
+webui: "http://[HOST]:[PORT:7272]"
+options:
+  public_origin: ""
+  setup_code: ""
+  artist_lookup: true
+  mcp_enabled: true
+  mcp_origins: ""
+  update_check: false
+schema:
+  public_origin: url
+  setup_code: password?
+  artist_lookup: bool
+  mcp_enabled: bool
+  mcp_origins: str?
+  update_check: bool

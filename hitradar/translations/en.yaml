@@ -1,0 +1,21 @@
+configuration:
+  public_origin:
+    name: Public HTTPS origin
+    description: Your HTTPS hostname, without a path. Required for passkeys and MCP; point your reverse proxy at the backend port.
+  setup_code:
+    name: First owner setup code
+    description: Optional random code of at least 32 characters. Empty generates a private code once and displays it in the startup log. Ignored once an owner exists.
+  artist_lookup:
+    name: Artist and track lookup
+    description: Look up metadata from external music services.
+  mcp_enabled:
+    name: Read-only MCP for AI assistants
+    description: Initial MCP setting; the owner's Profile > AI apps setting takes precedence.
+  mcp_origins:
+    name: Additional MCP origins
+    description: Optional exact origins for local HTTP tools, comma-separated, never a wildcard. Public HTTPS assistants need no entry.
+  update_check:
+    name: GitHub release notice
+    description: Show links to newer stable releases. Off by default because Home Assistant manages updates; never installs or restarts anything.
+network:
+  7272/tcp: HTTP backend for your HTTPS reverse proxy; open the configured HTTPS origin to sign in.

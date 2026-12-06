@@ -39,7 +39,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        addon: [discvault, discvault-beta, doorbell-map, doorbell-map-beta, haspelsync, haspelsync-beta, mealieshopper, mealieshopper-beta, nas-storage-analyzer, nas-storage-analyzer-beta, printpricing, printpricing-beta, spoolman, spoolman-beta]
+        addon: [discvault, discvault-beta, doorbell-map, doorbell-map-beta, haspelsync, haspelsync-beta, hitradar, hitradar-beta, mealieshopper, mealieshopper-beta, nas-storage-analyzer, nas-storage-analyzer-beta, printpricing, printpricing-beta, spoolman, spoolman-beta]
     steps:
       - uses: actions/checkout@v4
       - uses: frenck/action-addon-linter@v2
@@ -57,7 +57,7 @@ jobs:
       fail-fast: false
       matrix:
         # The add-ons with a Dockerfile; the others pull a ready-made image and have nothing to build.
-        addon: [discvault, discvault-beta, doorbell-map, doorbell-map-beta, haspelsync, haspelsync-beta, nas-storage-analyzer, nas-storage-analyzer-beta, printpricing, printpricing-beta, spoolman, spoolman-beta]
+        addon: [discvault, discvault-beta, doorbell-map, doorbell-map-beta, haspelsync, haspelsync-beta, hitradar, hitradar-beta, nas-storage-analyzer, nas-storage-analyzer-beta, printpricing, printpricing-beta, spoolman, spoolman-beta]
     steps:
       - uses: actions/checkout@v4
       - id: version
@@ -71,3 +71,50 @@ jobs:
           platforms: linux/amd64
           push: false
           build-args: BUILD_VERSION=${{ steps.version.outputs.version }}
+
+  hitradar-smoke:
+    name: HitRadar runtime (${{ matrix.addon }}, ${{ matrix.arch }})
+    strategy:
+      fail-fast: false
+      matrix:
+        addon: [hitradar, hitradar-beta]
+        include:
+          - arch: amd64
+            runner: ubuntu-latest
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+        arch: [amd64, arm64]
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and start with Supervisor-style storage
+        env:
+          ADDON: ${{ matrix.addon }}
+        run: |
+          set -euo pipefail
+          version="$(sed -n 's/^version: "\(.*\)"$/\1/p' "$ADDON/config.yaml")"
+          docker build --build-arg "BUILD_VERSION=$version" -t hitradar-test "$ADDON"
+          data="$RUNNER_TEMP/hitradar-data"
+          mkdir -p "$data"
+          printf '{"public_origin":"https://hitradar.example.test"}\n' > "$data/options.json"
+          docker run -d --name hitradar-test -p 127.0.0.1:17272:7272 \
+            --mount "type=bind,source=$data,target=/data" hitradar-test
+          if ! curl --fail --silent --show-error --retry 30 --retry-delay 1 \
+            --retry-connrefused http://127.0.0.1:17272/healthz; then
+            docker logs hitradar-test
+            exit 1
+          fi
+          docker exec hitradar-test python -c \
+            "from pathlib import Path; status=Path('/proc/1/status').read_text(); assert 'Uid:\t10001\t10001\t10001\t10001' in status; assert 'Gid:\t10001\t10001\t10001\t10001' in status; assert Path('/data/hitradar/auth.sqlite3').stat().st_uid == 10001"
+          docker exec --user 0 hitradar-test python -c \
+            "from pathlib import Path; p=Path('/data/hitradar-setup-code'); assert p.stat().st_uid == 0; assert p.stat().st_mode & 0o777 == 0o600"
+          code="$(docker exec --user 0 hitradar-test sha256sum /data/hitradar-setup-code | cut -d ' ' -f 1)"
+          docker restart --time 60 hitradar-test
+          curl --fail --silent --show-error --retry 30 --retry-delay 1 \
+            --retry-connrefused http://127.0.0.1:17272/healthz
+          test "$code" = "$(docker exec --user 0 hitradar-test sha256sum /data/hitradar-setup-code | cut -d ' ' -f 1)"
+          docker exec hitradar-test python -c \
+            "import json; from urllib.request import urlopen; from pathlib import Path; data=json.load(urlopen('http://127.0.0.1:7272/api/version')); assert data['version'] == Path('/app/VERSION').read_text().strip()"
+      - name: Stop only the test container
+        if: always()
+        run: docker rm -f hitradar-test 2>/dev/null || true

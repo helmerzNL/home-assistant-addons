@@ -9,7 +9,7 @@
 
 **De zelf te hosten apps van helmerzNL en Flux76, en de 3D-printtools Spoolman en HaspelSync, geïnstalleerd en bijgewerkt vanuit Home Assistant.**
 
-Home Assistant-apps (add-ons) voor DiscVault, 3D Print Pricing, MealieShopper, Doorbell Map en NAS Storage Analyzer, en voor Spoolman en HaspelSync (gemaakt door anderen, hier verpakt), elk in een stabiele en een beta-versie. Elke app draait hetzelfde gepubliceerde image als de Docker-versie.
+Home Assistant-apps (add-ons) voor DiscVault, 3D Print Pricing, MealieShopper, HitRadar, Doorbell Map en NAS Storage Analyzer, en voor Spoolman en HaspelSync (gemaakt door anderen, hier verpakt), elk in een stabiele en een beta-versie. Elke app draait hetzelfde gepubliceerde image als de Docker-versie.
 
 🇳🇱 **Nederlands** · 🇬🇧 [English](README.md)
 
@@ -75,7 +75,7 @@ komen.
 
 ## Wat kan het?
 
-- **Zeven apps in één repository**: DiscVault, 3D Print Pricing, MealieShopper, Doorbell Map en NAS Storage Analyzer, plus Spoolman en HaspelSync
+- **Acht apps in één repository**: DiscVault, 3D Print Pricing, MealieShopper, HitRadar, Doorbell Map en NAS Storage Analyzer, plus Spoolman en HaspelSync
   voor je 3D-printer, met één knop aan Home Assistant toegevoegd. Spoolman en HaspelSync zijn gemaakt door anderen; deze repository verpakt ze alleen.
 - **Dezelfde app als de Docker-versie**: elke app draait het image dat de app zelf publiceert; DiscVault en NAS Storage Analyzer nemen hun eigen
   PostgreSQL mee in dezelfde container, dus er hoeft niets anders geïnstalleerd te worden.
@@ -89,6 +89,11 @@ komen.
 - **Jij houdt de regie**: alles draait op je eigen Home Assistant, en de gegevens van elke app blijven daar in een eigen map.
 
 ## De apps
+
+[HitRadar](hitradar/DOCS.md) verzamelt muziekhitlijsten met bulkimports,
+opgeslagen analyses en alleen-lezen MCP, met SQLite en hostpoort 7272.
+[HitRadar (beta)](hitradar-beta/DOCS.md) heeft eigen data en hostpoort 7273.
+Web en MCP gebruiken in beide containers poort 7272.
 
 | App | Wat het doet | Poort | Database |
 |---|---|---|---|
@@ -120,6 +125,16 @@ toont; wat er per versie veranderde, staat in de `CHANGELOG.md` ernaast.
    op de eerste pagina.
 
 ### Eerste start
+
+Voor **HitRadar** stel je `public_origin` in op je eigen HTTPS-hostnaam en laat
+je de reverse proxy doorsturen naar hostpoort 7272, of 7273 voor beta. Start
+de app en lees de willekeurig gemaakte eerste-eigenaarcode in het log, of
+vul vooraf een eigen willekeurige `setup_code` van minstens 32 tekens in.
+Open het HTTPS-adres en registreer een passkey. De WebUI-knop opent alleen
+de HTTP-backend; er is geen ingress. Optioneel zijn `artist_lookup`,
+`mcp_enabled`, `mcp_origins` en `update_check`. De webserver draait als
+UID/GID 10001 in `/data/hitradar`; de koude Home Assistant-backup bewaart
+databases, imports en ZIP-backups.
 
 - **DiscVault**: vul op het tabblad *Configuratie* **rp_id** in (het domein waarop je DiscVault opent) of zet **password_login** aan. De
   eerste start duurt een minuut; open `https://<jouw domein>`, of `http://<ip>:6180` met wachtwoordinlog, en doorloop de onboarding.

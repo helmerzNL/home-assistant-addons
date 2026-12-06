@@ -1,0 +1,21 @@
+configuration:
+  public_origin:
+    name: Publiek HTTPS-adres
+    description: Je HTTPS-hostnaam zonder pad. Verplicht voor passkeys en MCP; laat je reverse proxy naar de backendpoort doorsturen.
+  setup_code:
+    name: Setupcode voor de eerste eigenaar
+    description: Optionele willekeurige code van minstens 32 tekens. Leeg maakt eenmalig een private code en toont die in het startlog. Genegeerd zodra er een eigenaar is.
+  artist_lookup:
+    name: Artiest- en trackinformatie
+    description: Haal metadata op bij externe muziekdiensten.
+  mcp_enabled:
+    name: Alleen-lezen MCP voor AI-assistenten
+    description: Begininstelling voor MCP; de eigenaarinstelling bij Profiel > AI-apps gaat voor.
+  mcp_origins:
+    name: Extra MCP-origins
+    description: Optionele exacte origins voor lokale HTTP-tools, kommagescheiden, zonder wildcard. Publieke HTTPS-assistenten hebben geen extra instelling nodig.
+  update_check:
+    name: GitHub-releasemelding
+    description: Toon links naar nieuwere stabiele releases. Standaard uit omdat Home Assistant updates regelt; installeert of herstart niets.
+network:
+  7272/tcp: HTTP-backend voor je HTTPS-reverse-proxy; meld je aan via het ingestelde HTTPS-adres.
