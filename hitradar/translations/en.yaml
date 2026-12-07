@@ -5,6 +5,18 @@ configuration:
   setup_code:
     name: First owner setup code
     description: Optional random code of at least 32 characters. Empty generates a private code once and displays it in the startup log. Ignored once an owner exists.
+  password_enabled:
+    name: Username and password sign-in
+    description: First-run default for username/password sign-in, always with an authenticator code (TOTP MFA). The owner's choice in Account security takes precedence afterwards.
+  oidc_issuer:
+    name: OIDC issuer
+    description: Optional. Exact HTTPS issuer URL of your OpenID Connect provider. Leave all OIDC options empty to configure the provider in the setup wizard or in Account security instead; a provider saved there takes precedence over these options.
+  oidc_client_id:
+    name: OIDC client ID
+    description: Optional. Client ID of HitRadar at your provider; required together with the issuer. Register <public_origin>/api/auth/oidc/callback as redirect URI.
+  oidc_client_secret:
+    name: OIDC client secret
+    description: Optional. Leave empty for a public client with PKCE.
   artist_lookup:
     name: Artist and track lookup
     description: Look up metadata from external music services.

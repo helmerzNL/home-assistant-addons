@@ -18,7 +18,9 @@ saved analyses. The app supports six languages and optional read-only MCP.
 3. Start the app. With **setup_code** empty, a random first-owner code is made
    once and shown in the **Log** tab. You can instead set your own random code
    of at least 32 characters before starting.
-4. Open your configured HTTPS address, use the code and register a passkey.
+4. Open your configured HTTPS address, use the code and choose how to sign in:
+   a passkey, username and password with an authenticator code, or OpenID
+   Connect.
 
 SQLite databases, import jobs and ZIP backups are in the app's private data
 folder. Home Assistant stops the app for a consistent backup. The Supervisor
@@ -42,7 +44,9 @@ talen en optionele alleen-lezen MCP-toegang.
 3. Start de app. Met een lege **setup_code** wordt eenmalig een willekeurige
    eerste-eigenaarcode gemaakt en in het **Log** getoond. Je kunt voor de
    start ook een eigen willekeurige code van minstens 32 tekens instellen.
-4. Open je ingestelde HTTPS-adres, gebruik de code en registreer een passkey.
+4. Open je ingestelde HTTPS-adres, gebruik de code en kies een aanmeldmethode:
+   een passkey, gebruikersnaam en wachtwoord met een authenticator-code, of
+   OpenID Connect.
 
 SQLite-databases, importbatches en ZIP-backups staan in de eigen data-map.
 Home Assistant stopt de app voor een consistente backup. De Supervisor bouwt

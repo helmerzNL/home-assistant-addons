@@ -30,6 +30,33 @@ class HitRadarStartupTest(unittest.TestCase):
         self.assertEqual(env["HITRADAR_UPDATE_CHECK"], "true")
         self.assertNotIn("HITRADAR_TAG", env)
 
+    def test_sign_in_options_map_to_runtime(self):
+        base = {"public_origin": "https://charts.example.test"}
+        env = run.settings(base, Path("/data/hitradar"))
+        self.assertEqual(env["HITRADAR_PASSWORD_ENABLED"], "true")
+        self.assertFalse(any(key.startswith("HITRADAR_OIDC_") for key in env))
+        env = run.settings(
+            {**base, "password_enabled": False, "oidc_issuer": " https://id.example.test/ ",
+             "oidc_client_id": "hitradar", "oidc_client_secret": ""},
+            Path("/data/hitradar"),
+        )
+        self.assertEqual(env["HITRADAR_PASSWORD_ENABLED"], "false")
+        self.assertEqual(env["HITRADAR_OIDC_ISSUER"], "https://id.example.test/")
+        self.assertEqual(env["HITRADAR_OIDC_CLIENT_ID"], "hitradar")
+        self.assertEqual(env["HITRADAR_OIDC_CLIENT_SECRET"], "")
+        self.assertNotIn("HITRADAR_OIDC_ENABLED", env)
+
+    def test_incomplete_oidc_options_fail_before_start(self):
+        base = {"public_origin": "https://charts.example.test"}
+        for options in (
+            {"oidc_issuer": "https://id.example.test/"},
+            {"oidc_client_id": "hitradar"},
+            {"oidc_client_secret": "secret"},
+            {"password_enabled": "true"},
+        ):
+            with self.subTest(options=options), self.assertRaises(ValueError):
+                run.settings({**base, **options}, Path("/data/hitradar"))
+
     def test_generated_setup_code_survives_restart_and_short_codes_fail(self):
         with tempfile.TemporaryDirectory() as folder:
             data = Path(folder)
