@@ -22,6 +22,7 @@ def settings(options: dict, app_data: Path) -> dict[str, str]:
         "HITRADAR_MCP_ORIGINS": options.get("mcp_origins", ""),
     }
     for key, target, default in (
+        ("password_enabled", "HITRADAR_PASSWORD_ENABLED", True),
         ("artist_lookup", "HITRADAR_ARTIST_LOOKUP", True),
         ("mcp_enabled", "HITRADAR_MCP_ENABLED", True),
         ("update_check", "HITRADAR_UPDATE_CHECK", False),
@@ -32,7 +33,27 @@ def settings(options: dict, app_data: Path) -> dict[str, str]:
         env[target] = "true" if value else "false"
     if not isinstance(env["HITRADAR_MCP_ORIGINS"], str):
         raise ValueError("mcp_origins must be a comma-separated string.")
+    env.update(oidc(options))
     return env
+
+
+def oidc(options: dict) -> dict[str, str]:
+    """Optional OIDC fallback. Empty leaves it to the first-run wizard or Account security."""
+    fields = {}
+    for key in ("oidc_issuer", "oidc_client_id", "oidc_client_secret"):
+        value = options.get(key, "")
+        if not isinstance(value, str):
+            raise ValueError(f"{key} must be a string.")
+        fields[key] = value.strip()
+    if not any(fields.values()):
+        return {}
+    if not fields["oidc_issuer"] or not fields["oidc_client_id"]:
+        raise ValueError("Set both oidc_issuer and oidc_client_id, or leave all OIDC options empty.")
+    return {
+        "HITRADAR_OIDC_ISSUER": fields["oidc_issuer"],
+        "HITRADAR_OIDC_CLIENT_ID": fields["oidc_client_id"],
+        "HITRADAR_OIDC_CLIENT_SECRET": fields["oidc_client_secret"],
+    }
 
 
 def setup_code(options: dict, data: Path) -> str:

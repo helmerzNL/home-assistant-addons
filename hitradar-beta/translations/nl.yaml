@@ -5,6 +5,18 @@ configuration:
   setup_code:
     name: Setupcode voor de eerste eigenaar
     description: Optionele willekeurige code van minstens 32 tekens. Leeg maakt eenmalig een private code en toont die in het startlog. Genegeerd zodra er een eigenaar is.
+  password_enabled:
+    name: Aanmelden met gebruikersnaam en wachtwoord
+    description: Begininstelling voor aanmelden met gebruikersnaam en wachtwoord, altijd met een code uit een authenticator-app (TOTP-MFA). Daarna gaat de keuze van de eigenaar bij Accountbeveiliging voor.
+  oidc_issuer:
+    name: OIDC-issuer
+    description: Optioneel. Het exacte HTTPS-issueradres van je OpenID Connect-provider. Laat alle OIDC-opties leeg om de provider in de setupwizard of bij Accountbeveiliging in te stellen; een daar opgeslagen provider gaat voor deze opties.
+  oidc_client_id:
+    name: OIDC-client-ID
+    description: Optioneel. De client-ID van HitRadar bij je provider; verplicht samen met de issuer. Registreer <public_origin>/api/auth/oidc/callback als redirect-URI.
+  oidc_client_secret:
+    name: OIDC-clientgeheim
+    description: Optioneel. Laat leeg voor een publieke client met PKCE.
   artist_lookup:
     name: Artiest- en trackinformatie
     description: Haal metadata op bij externe muziekdiensten.
