@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.6
+
+- Updated to version 1.3.6 of the app. / Bijgewerkt naar versie 1.3.6 van de app.
+  https://github.com/helmerzNL/HitRadar/releases/tag/v1.3.6
+
 ## 1.3.2
 
 - Updated to version 1.3.2 of the app. / Bijgewerkt naar versie 1.3.2 van de app.

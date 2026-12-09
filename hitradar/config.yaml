@@ -1,6 +1,6 @@
 # HitRadar uses its own HTTPS hostname for passkeys and read-only MCP, not ingress.
 name: HitRadar
-version: "1.3.2"
+version: "1.3.6"
 slug: hitradar
 description: Collect, search and analyze music charts in your own library
 url: https://github.com/helmerzNL/HitRadar
