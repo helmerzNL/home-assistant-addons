@@ -1,7 +1,7 @@
 # DERIVED from ../hitradar by `python scripts/derive_beta.py`: change the stable add-on, not this file. The beta add-on runs the `beta` image of the app;
 # its `version` ends in -beta.<build time of that image> and is raised by `scripts/sync_versions.py`, so Home Assistant offers an update for every new beta build.
 name: HitRadar (beta)
-version: "1.3.2-beta.202612082026"
+version: "1.3.6-beta.202612082026"
 slug: hitradar_beta
 description: Development version (beta). Collect, search and analyze music charts in your own library
 url: https://github.com/helmerzNL/HitRadar
