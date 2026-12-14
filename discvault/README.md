@@ -4,9 +4,9 @@
 
 ## English
 
-DiscVault is a self-hosted manager for your physical **4K UHD, Blu-ray and DVD** collection: barcode scanning, metadata lookup, posters,
-watchlist, users and groups, passkey sign-in, backup and restore, and an MCP endpoint for AI assistants. This app brings its own
-PostgreSQL database, so nothing else has to be installed.
+DiscVault is a self-hosted manager for your physical **4K UHD, Blu-ray and DVD** collection: barcode scanning, import from a photo of the
+case, metadata lookup, posters, custom fields, watchlist, users and groups, passkey sign-in, backup and restore, and an MCP endpoint for
+AI assistants. This app brings its own PostgreSQL database, so nothing else has to be installed.
 
 **Quick start**
 
@@ -19,9 +19,10 @@ works without. The full explanation is on the *Documentation* tab.
 
 ## Nederlands
 
-DiscVault is een zelf te hosten beheerder voor je fysieke **4K UHD-, Blu-ray- en dvd-collectie**: barcodes scannen, metadata opzoeken,
-posters, kijklijst, gebruikers en groepen, inloggen met passkeys, back-up en terugzetten, en een MCP-eindpunt voor AI-assistenten. Deze app
-brengt een eigen PostgreSQL-database mee, dus er hoeft niets anders geïnstalleerd te worden.
+DiscVault is een zelf te hosten beheerder voor je fysieke **4K UHD-, Blu-ray- en dvd-collectie**: barcodes scannen, importeren vanaf een
+foto van het hoesje, metadata opzoeken, posters, eigen velden, kijklijst, gebruikers en groepen, inloggen met passkeys, back-up en
+terugzetten, en een MCP-eindpunt voor AI-assistenten. Deze app brengt een eigen PostgreSQL-database mee, dus er hoeft niets anders
+geïnstalleerd te worden.
 
 **Snel starten**
 

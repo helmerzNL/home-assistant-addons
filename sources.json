@@ -15,13 +15,13 @@
   },
   "discvault": {
     "repo": "helmerzNL/DiscVault",
-    "tag": "^v(26\\.\\d+\\.\\d+)$",
+    "tag": "^v((?:2[6-9]|[3-9]\\d)\\.\\d+\\.\\d+)$",
     "image": "ghcr.io/helmerznl/discvault",
     "image_tag": "{version}"
   },
   "discvault-beta": {
     "repo": "helmerzNL/DiscVault",
-    "tag": "^v(26\\.\\d+\\.\\d+)$",
+    "tag": "^v((?:2[6-9]|[3-9]\\d)\\.\\d+\\.\\d+)$",
     "image": "ghcr.io/helmerznl/discvault",
     "image_tag": "beta",
     "channel": "beta",
