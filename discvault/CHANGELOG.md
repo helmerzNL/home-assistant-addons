@@ -3,6 +3,11 @@
 The release notes of every version are on GitHub: https://github.com/helmerzNL/DiscVault/releases
 De release-teksten van elke versie staan op GitHub: https://github.com/helmerzNL/DiscVault/releases
 
+## 27.1.42
+
+- Updated to version 27.1.42 of the app. / Bijgewerkt naar versie 27.1.42 van de app.
+  https://github.com/helmerzNL/DiscVault/releases/tag/v27.1.42
+
 ## 27.1.8
 
 - Updated to version 27.1.8 of the app. / Bijgewerkt naar versie 27.1.8 van de app.
